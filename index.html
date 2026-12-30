@@ -258,6 +258,17 @@ html,body{margin:0;min-height:100%;box-sizing:border-box}
 .speech-outline .mobile-tail{display:none}@media(max-width:780px){.speech-outline .desktop-tail{display:none}.speech-outline .mobile-tail{display:block}}
 @media(max-width:780px){main h1{white-space:normal} .badge{max-width:100%;box-sizing:border-box;white-space:normal} .card,.field,textarea,input{min-width:0;max-width:100%;box-sizing:border-box}}
 @media(max-width:780px){.beach-message>span{width:90%;text-align:center;transform:translateY(-3px)}}
+.services{position:relative;z-index:1;background:#18343b;color:#fff;padding:clamp(24px,5vw,64px) 20px}
+.services-inner{max-width:960px;margin:0 auto}
+.services-kicker{color:var(--gold-light);font-weight:700;margin:0 0 6px}
+.services h2{font-size:clamp(26px,3vw,40px);line-height:1.16;margin:0 0 12px}
+.services p{line-height:1.5}
+.services-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:24px 0}
+.services-list li{border:1px solid #e5c77a65;border-radius:14px;padding:18px}
+.services h3{color:var(--gold-light);font-size:20px;margin:0 0 6px}
+.services-list p{margin:0}
+.services-cta{display:inline-block;color:var(--gold-light);font-weight:700;text-underline-offset:4px}
+@media(max-width:780px){.services{background:rgba(26,36,34,.36);padding:22px 18px 32px}.services-list{grid-template-columns:1fr;gap:10px;margin:16px 0}.services-list li{padding:14px}}
 </style>
 </head>
 <body>
@@ -289,6 +300,20 @@ html,body{margin:0;min-height:100%;box-sizing:border-box}
 <button class="submit" type="submit">Preparar meu pedido <svg class="button-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
 <div class="result" id="result" hidden aria-live="polite"><strong>Seu pedido está pronto.</strong><p>Confira a mensagem na conversa com Antônio e toque em Enviar no WhatsApp.</p><a id="share" target="_blank" rel="noopener noreferrer">Abrir conversa no WhatsApp</a></div>
 </form></section></main>
+<section class="services" aria-labelledby="services-title">
+ <div class="services-inner">
+  <p class="services-kicker">Ajuda Digital</p>
+  <h2 id="services-title">Soluções digitais para facilitar sua rotina</h2>
+  <p>Conte o que você precisa. Podemos planejar uma solução tecnológica personalizada para suas tarefas pessoais ou para seu negócio.</p>
+  <ul class="services-list">
+   <li><h3>💡 Inteligência Artificial</h3><p>Ajuda para organizar informações, criar rascunhos e apoiar tarefas do dia a dia com IA.</p></li>
+   <li><h3>⚙️ Automação de tarefas</h3><p>Ideias para reduzir trabalhos repetitivos, organizar processos e criar lembretes.</p></li>
+   <li><h3>🌐 Criação de sites</h3><p>Páginas para apresentar seus serviços, receber pedidos e facilitar o contato com clientes.</p></li>
+   <li><h3>📱 Aplicativos personalizados</h3><p>Planejamento de aplicativos para resolver necessidades específicas e simplificar sua rotina.</p></li>
+  </ul>
+  <a class="services-cta" href="#form">Descrever meu pedido ↑</a>
+ </div>
+</section>
 <footer>Facilite Sua Vida · Protótipo inicial</footer>
 <script>
 const beach=document.getElementById('beach'), sun=document.getElementById('sun');
