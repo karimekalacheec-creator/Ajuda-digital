@@ -300,6 +300,21 @@ html,body{margin:0;min-height:100%;box-sizing:border-box}
 @media(max-width:1100px){.sand-decor{display:none}}
 @media(max-width:780px){.services::before{background-size:100% auto;mask-image:linear-gradient(to bottom,transparent 0,#000 50px)}}
 @media(max-width:1100px){.sand-decor{display:block}.sand-decor .shell-one{display:none}.sand-decor .crab{top:auto;bottom:8px;right:12px;width:52px}.sand-decor .shell-two{bottom:12px;right:72px;width:35px}.services{padding-bottom:65px}}
+/* Imagens fotográficas e cards de leitura */
+.services-list li{background:rgba(255,244,228,.88);border:1px solid #a7846460;box-shadow:0 6px 18px rgba(67,43,26,.22)}
+.sand-decor img{position:absolute;height:auto;object-fit:contain}
+.sand-decor .shell-one{display:block;left:3%;top:28%;width:clamp(95px,12vw,190px);transform:rotate(-10deg)}
+.sand-decor .crab{right:3%;top:26%;width:clamp(105px,13vw,200px)}
+@media(max-width:1100px){
+ .sand-decor .shell-one{left:auto;top:auto;right:105px;bottom:10px;width:80px;transform:rotate(-8deg)}
+ .sand-decor .crab{right:12px;top:auto;bottom:8px;width:85px}
+ .services{padding-bottom:95px}
+}
+@media(max-width:780px){
+ .sand-decor .shell-one{width:66px;right:90px}
+ .sand-decor .crab{width:70px}
+ .services{padding-bottom:80px}
+}
 </style>
 </head>
 <body>
@@ -332,11 +347,7 @@ html,body{margin:0;min-height:100%;box-sizing:border-box}
 <div class="result" id="result" hidden aria-live="polite"><strong>Seu pedido está pronto.</strong><p>Confira a mensagem na conversa com Antônio e toque em Enviar no WhatsApp.</p><a id="share" target="_blank" rel="noopener noreferrer">Abrir conversa no WhatsApp</a></div>
 </form></section></main>
 <section class="services" aria-labelledby="services-title">
- <div class="sand-decor" aria-hidden="true">
- <svg class="shell shell-one" viewBox="0 0 100 85"><path d="M50 77C37 72 8 58 7 39 5 27 16 19 27 22 29 10 40 7 50 14 60 7 72 11 74 23 87 19 97 29 93 42 89 59 64 72 50 77Z" fill="#e9b89c" stroke="#9e674d" stroke-width="3"/><g fill="none" stroke="#b77c61" stroke-width="2.5" stroke-linecap="round"><path d="M50 73V19M46 72L30 27M42 70L16 38M54 72L70 28M58 70L84 38"/></g><path d="M39 73Q50 67 61 73L57 80H43Z" fill="#d59676" stroke="#9e674d" stroke-width="2"/></svg>
- <svg class="shell shell-two" viewBox="0 0 100 85"><path d="M50 77C37 72 8 58 7 39 5 27 16 19 27 22 29 10 40 7 50 14 60 7 72 11 74 23 87 19 97 29 93 42 89 59 64 72 50 77Z" fill="#f1d3b6" stroke="#a77a60" stroke-width="3"/><g fill="none" stroke="#bc9276" stroke-width="2.5" stroke-linecap="round"><path d="M50 73V19M46 72L30 27M42 70L16 38M54 72L70 28M58 70L84 38"/></g></svg>
- <svg class="crab" viewBox="0 0 150 110"><g stroke="#934a33" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><g fill="none"><path d="M43 67L22 72 10 88M42 75L25 85 20 101M107 67L128 72 140 88M108 75L125 85 130 101M42 56L25 48 18 34M108 56L125 48 132 34"/></g><path d="M19 37C5 33 4 18 14 10L20 24 30 14C36 27 31 36 19 37ZM131 37C145 33 146 18 136 10L130 24 120 14C114 27 119 36 131 37Z" fill="#d87550"/><path d="M36 65Q39 43 75 42 111 43 114 65 111 84 75 86 39 84 36 65Z" fill="#df8059"/><path d="M59 46L56 33M91 46L94 33" fill="none"/><circle cx="55" cy="31" r="5" fill="#4b3428"/><circle cx="95" cy="31" r="5" fill="#4b3428"/></g></svg>
-</div>
+ <div class="sand-decor" aria-hidden="true"><img class="shell-one" src="conchas.png" alt="" width="420" height="280" loading="lazy"><img class="crab" src="siri.png" alt="" width="480" height="320" loading="lazy"></div>
 <div class="services-inner">
   <p class="services-kicker">Ajuda Digital</p>
   <h2 id="services-title">Soluções digitais para facilitar sua rotina</h2>
