@@ -167,6 +167,29 @@ header .scene-controls{margin-left:auto}
  main{justify-content:flex-start;gap:10px}
  .card .field:has(#wish),.card .row,.card .submit{margin-top:14px}
 }
+/* Evitar cortes em telas de notebook com pouca altura. */
+html,body{margin:0;min-height:100%;box-sizing:border-box}
+@media(min-width:781px) and (max-height:760px){
+ main{min-height:100dvh;justify-content:center;gap:8px;padding:10px 0}
+ .badge{font-size:16px;padding:5px 12px}
+ main h1{margin:7px 0 5px;font-size:clamp(17px,6.3cqw,30px)}
+ .lead{font-size:15px;margin:0;line-height:1.15}
+ .lead-line{font-size:15px;line-height:1.15}
+ main>.card{padding:0}
+ .card h2{font-size:27px;margin:0 0 8px}
+ .card label[for=problem],.card label[for=wish]{font-size:18px}
+ .card .field{margin-bottom:7px}
+ .card .field:has(textarea) .mic{font-size:15px;min-height:24px;padding:2px 0;margin:0 0 2px}
+ .card textarea{height:42px;min-height:42px;resize:vertical;padding:6px 9px;font-size:15px}
+ .card .field:has(#wish),.card .row,.card .submit{margin-top:10px}
+ .card input:not([type=checkbox]){padding:6px 9px;font-size:15px;min-height:34px;box-sizing:border-box}
+ .card .field label{margin-bottom:2px}
+ .card .submit{min-height:42px;padding:8px 14px;font-size:18px}
+ .beach-message{width:min(20vw,38vh,325px)}
+}
+@media(min-width:781px) and (max-height:520px){
+ main{justify-content:flex-start}
+}
 </style>
 </head>
 <body>
@@ -276,6 +299,12 @@ form.addEventListener('submit',e=>{e.preventDefault();const val=id=>document.get
   const top=r.top-scene.top+(mobile?0:(r.height-h)*.65);
   const anchor=left+w*.105; const half=bubble.offsetWidth/2; bubble.style.left=Math.max(half+5,Math.min(scene.width-half-5,anchor))+'px';
   bubble.style.top=(top+h*.435)+'px';
+  // Keep the lightbulb cloud inside the visible scene at any zoom.
+  const cloud=bubble.querySelector('.idea-cloud');
+  if(cloud){
+   const cloudTop=cloud.getBoundingClientRect().top-scene.top;
+   if(cloudTop<8)bubble.style.top=(parseFloat(bubble.style.top)+8-cloudTop)+'px';
+  }
  }
  photo.addEventListener('load',positionMessage);
  window.addEventListener('resize',positionMessage);
