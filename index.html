@@ -173,7 +173,7 @@ header .scene-controls{margin-left:auto}
 <div class="field"><label for="email">E-mail <small>(opcional)</small></label><input id="email" type="email" autocomplete="email" placeholder="Seu e-mail"></div>
 <div class="field"><label class="consent"><input type="checkbox" required><span>Concordo em compartilhar estes dados para receber uma resposta sobre meu pedido.</span></label></div>
 <button class="submit" type="submit">Preparar meu pedido <svg class="button-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
-<div class="result" id="result" hidden aria-live="polite"><strong>Seu pedido está pronto.</strong><p>Abra o WhatsApp e escolha o contato que vai receber seu pedido. Revise antes de enviar.</p><a id="share" target="_blank" rel="noopener noreferrer">Compartilhar pelo WhatsApp</a></div>
+<div class="result" id="result" hidden aria-live="polite"><strong>Seu pedido está pronto.</strong><p>Confira a mensagem na conversa com Antônio e toque em Enviar no WhatsApp.</p><a id="share" target="_blank" rel="noopener noreferrer">Abrir conversa no WhatsApp</a></div>
 </form></section></main>
 <footer>Facilite Sua Vida · Protótipo inicial</footer>
 <script>
@@ -240,7 +240,7 @@ if(!SpeechRecognition){
 }
 const form=document.getElementById('form'), phone=document.getElementById('phone');
 form.addEventListener('input',()=>{result.hidden=true;phone.setCustomValidity('')});
-form.addEventListener('submit',e=>{e.preventDefault();const val=id=>document.getElementById(id).value.trim();const digits=val('phone').replace(/\D/g,'');if(digits.length<10||digits.length>15){phone.setCustomValidity('Informe um telefone com DDD válido.');phone.reportValidity();return}const msg=['Pedido — Facilite Sua Vida','Problema: '+val('problem'),'Como gostaria: '+val('wish'),'Nome: '+(val('name')||'Não informado'),'WhatsApp: '+val('phone'),'E-mail: '+(val('email')||'Não informado')].join('\n');document.getElementById('share').href='https://wa.me/?text='+encodeURIComponent(msg);result.hidden=false;result.scrollIntoView({block:'nearest',behavior:'smooth'})});
+form.addEventListener('submit',e=>{e.preventDefault();const val=id=>document.getElementById(id).value.trim();const digits=val('phone').replace(/\D/g,'');if(digits.length<10||digits.length>15){phone.setCustomValidity('Informe um telefone com DDD válido.');phone.reportValidity();return}const msg=['Pedido — Facilite Sua Vida','Problema: '+val('problem'),'Como gostaria: '+val('wish'),'Nome: '+(val('name')||'Não informado'),'WhatsApp: '+val('phone'),'E-mail: '+(val('email')||'Não informado')].join('\n');const url='https://wa.me/5544997769770?text='+encodeURIComponent(msg);document.getElementById('share').href=url;result.hidden=false;window.open(url,'_blank','noopener,noreferrer');result.scrollIntoView({block:'nearest',behavior:'smooth'})});
 {
  const photo=beach.querySelector('img'), bubble=beach.querySelector('.beach-message');
  function positionMessage(){
