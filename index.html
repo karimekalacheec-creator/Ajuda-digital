@@ -239,6 +239,13 @@ html,body{margin:0;min-height:100%;box-sizing:border-box}
 @media(max-width:360px){
  main h1{font-size:clamp(16px,6.2cqw,22px)}
 }
+/* Balão mobile com texto legível e espaço acima da família */
+@media(max-width:780px){
+ .beach-message{width:clamp(145px,43vw,220px);aspect-ratio:260/135;padding:0 9px 7px}
+ .beach-message>span{width:94%;font-size:clamp(9px,7.1cqw,15px);line-height:1.16;transform:translateY(-2px)}
+ .idea-cloud{width:32%;left:85%;top:-22%}
+}
+@media(max-width:780px){.beach-message{width:clamp(155px,46vw,235px)}.beach-message>span{width:100%;font-size:clamp(10px,7.6cqw,17px)}.idea-cloud{top:-17%}}
 </style>
 </head>
 <body>
