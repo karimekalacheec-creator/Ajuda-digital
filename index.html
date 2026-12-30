@@ -315,6 +315,10 @@ html,body{margin:0;min-height:100%;box-sizing:border-box}
  .sand-decor .crab{width:70px}
  .services{padding-bottom:80px}
 }
+/* Card de apresentação dos serviços */
+.services-intro{background:rgba(255,244,228,.88);border:1px solid #a7846460;border-radius:20px;padding:clamp(18px,3vw,32px);box-shadow:0 6px 18px rgba(67,43,26,.22)}
+.services-intro p:last-child{margin-bottom:0}
+@media(max-width:780px){.services-intro{border-radius:16px;padding:16px}}
 </style>
 </head>
 <body>
@@ -347,11 +351,13 @@ html,body{margin:0;min-height:100%;box-sizing:border-box}
 <div class="result" id="result" hidden aria-live="polite"><strong>Seu pedido está pronto.</strong><p>Confira a mensagem na conversa com Antônio e toque em Enviar no WhatsApp.</p><a id="share" target="_blank" rel="noopener noreferrer">Abrir conversa no WhatsApp</a></div>
 </form></section></main>
 <section class="services" aria-labelledby="services-title">
- <div class="sand-decor" aria-hidden="true"><img class="shell-one" src="conchas.png" alt="" width="420" height="280" loading="lazy"><img class="crab" src="siri.png" alt="" width="480" height="320" loading="lazy"></div>
+ <div class="sand-decor" aria-hidden="true"><img class="shell-one" src="conchas.png" alt="" width="420" height="280" loading="lazy"><img class="crab" src="siri-feliz.png" alt="" width="480" height="320" loading="lazy"></div>
 <div class="services-inner">
+  <div class="services-intro">
   <p class="services-kicker">Ajuda Digital</p>
   <h2 id="services-title">Soluções digitais para facilitar sua rotina</h2>
   <p>Conte o que você precisa. Podemos planejar uma solução tecnológica personalizada para suas tarefas pessoais ou para seu negócio.</p>
+  </div>
   <ul class="services-list">
    <li><h3>💡 Inteligência Artificial</h3><p>Ajuda para organizar informações, criar rascunhos e apoiar tarefas do dia a dia com IA.</p></li>
    <li><h3>⚙️ Automação de tarefas</h3><p>Ideias para reduzir trabalhos repetitivos, organizar processos e criar lembretes.</p></li>
