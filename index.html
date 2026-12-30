@@ -328,6 +328,17 @@ html,body{margin:0;min-height:100%;box-sizing:border-box}
 .services{scroll-margin-top:12px}
 @media(max-width:780px){.badge-actions{gap:7px}.services-more{font-size:14px;padding:7px 10px}.services-more .down-arrow{width:19px;height:19px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){.services-more{transition:none}}
+/* Navegação entre apresentação e serviços */
+html{scroll-behavior:smooth}
+.services-more{background:#50751a;color:#ffe3a0;text-shadow:none}
+.services-more:hover{background:#60871e;color:#fff0bc}
+.page-indicator{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:3px;padding:5px 3px;background:rgba(26,43,42,.68);border-radius:22px}
+.page-indicator a{display:grid;place-items:center;width:26px;height:28px;text-decoration:none;border-radius:14px}
+.page-indicator a::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff9;transition:height .2s,background .2s}
+.page-indicator a[aria-current="location"]::before{height:17px;background:#f3cf78}
+.page-indicator a:focus-visible{outline:2px solid #ffe3a0;outline-offset:1px}
+@media(max-width:780px){.page-indicator{right:3px;padding:3px 2px}.page-indicator a{width:20px;height:25px}main{padding-right:30px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.page-indicator a::before{transition:none}}
 </style>
 </head>
 <body>
@@ -376,6 +387,10 @@ html,body{margin:0;min-height:100%;box-sizing:border-box}
   
  </div>
 </section>
+<nav class="page-indicator" aria-label="Navegação entre seções">
+ <a href="#beach" aria-label="Apresentação" aria-current="location"></a>
+ <a href="#servicos" aria-label="Serviços"></a>
+</nav>
 <footer>Facilite Sua Vida · Protótipo inicial</footer>
 <script>
 const beach=document.getElementById('beach'), sun=document.getElementById('sun');
@@ -482,6 +497,23 @@ form.addEventListener('submit',e=>{e.preventDefault();const val=id=>document.get
   window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('resize',schedule);
   motion.addEventListener('change',schedule);
+  schedule();
+ }
+}
+{
+ const links=[...document.querySelectorAll('.page-indicator a')];
+ const services=document.getElementById('servicos');
+ if(services&&links.length){
+  let queued=false;
+  const update=()=>{
+   queued=false;
+   const rect=services.getBoundingClientRect();
+   const atServices=rect.top<=window.innerHeight*.55 || (window.scrollY>0&&window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2);
+   links.forEach((link,i)=>{if(i===(atServices?1:0))link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')});
+  };
+  const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(update)}};
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule);
   schedule();
  }
 }
