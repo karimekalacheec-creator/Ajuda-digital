@@ -319,6 +319,15 @@ html,body{margin:0;min-height:100%;box-sizing:border-box}
 .services-intro{background:rgba(255,244,228,.88);border:1px solid #a7846460;border-radius:20px;padding:clamp(18px,3vw,32px);box-shadow:0 6px 18px rgba(67,43,26,.22)}
 .services-intro p:last-child{margin-bottom:0}
 @media(max-width:780px){.services-intro{border-radius:16px;padding:16px}}
+/* Acesso aos serviços */
+.badge-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.services-more{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:#a9d936;color:#233309;font-weight:750;text-decoration:none;font-size:16px;line-height:1.2;transition:background-color .2s,box-shadow .2s}
+.services-more .down-arrow{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#557c19;color:white;font-size:19px;line-height:1}
+.services-more:hover{background:#bce74c;box-shadow:0 0 14px #a9d93660}
+.services-more:focus-visible{outline:2px solid white;outline-offset:3px}
+.services{scroll-margin-top:12px}
+@media(max-width:780px){.badge-actions{gap:7px}.services-more{font-size:14px;padding:7px 10px}.services-more .down-arrow{width:19px;height:19px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){.services-more{transition:none}}
 </style>
 </head>
 <body>
@@ -338,7 +347,7 @@ html,body{margin:0;min-height:100%;box-sizing:border-box}
 <div class="scene-light" aria-hidden="true"></div><div class="sky-glow" aria-hidden="true"></div><div class="night-stars" aria-hidden="true"></div><div class="sun" id="sun" aria-hidden="true"></div><div class="water-shimmer" aria-hidden="true"></div>
 </section>
 <main>
-<section><span class="badge">Ajuda digital personalizada</span><h1>Como podemos <span>facilitar sua vida?</span></h1><p class="lead">Conte sua dificuldade e descubra como a IA pode te ajudar.</p>
+<section><div class="badge-actions"><span class="badge">Ajuda digital personalizada</span><a class="services-more" href="#servicos">Saber mais <span class="down-arrow" aria-hidden="true">↓</span></a></div><h1>Como podemos <span>facilitar sua vida?</span></h1><p class="lead">Conte sua dificuldade e descubra como a IA pode te ajudar.</p>
 <ol class="steps"><li><span class="num">1</span><div><strong>Conte sua ideia</strong><p>Escreva ou use o microfone para falar.</p></div></li><li><span class="num">2</span><div><strong>Receba uma análise</strong><p>Seu pedido será avaliado com atenção.</p></div></li><li><span class="num">3</span><div><strong>Conheça a solução</strong><p>Converse sobre uma proposta personalizada.</p></div></li></ol></section>
 <section class="card"><h2>Conte seu pedido</h2>
 <form id="form">
@@ -350,7 +359,7 @@ html,body{margin:0;min-height:100%;box-sizing:border-box}
 <button class="submit" type="submit">Preparar meu pedido <svg class="button-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
 <div class="result" id="result" hidden aria-live="polite"><strong>Seu pedido está pronto.</strong><p>Confira a mensagem na conversa com Antônio e toque em Enviar no WhatsApp.</p><a id="share" target="_blank" rel="noopener noreferrer">Abrir conversa no WhatsApp</a></div>
 </form></section></main>
-<section class="services" aria-labelledby="services-title">
+<section id="servicos" class="services" aria-labelledby="services-title">
  <div class="sand-decor" aria-hidden="true"><img class="shell-one" src="conchas.png" alt="" width="420" height="280" loading="lazy"><img class="crab" src="siri-feliz.png" alt="" width="480" height="320" loading="lazy"></div>
 <div class="services-inner">
   <div class="services-intro">
