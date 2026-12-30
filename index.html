@@ -144,6 +144,29 @@ header .scene-controls{margin-left:auto}
  main>.card{padding-top:8px;padding-bottom:8px}
 }
 .speech-outline path,.idea-cloud > path:first-child,.idea-cloud > circle{fill:rgba(255,255,255,.6)}
+/* Layout para zoom padrão: formulário legível em notebooks e telas amplas. */
+@media(min-width:781px){
+ main{width:clamp(360px,28vw,600px);max-width:none;margin-right:3.5%;min-height:100dvh;box-sizing:border-box;gap:16px}
+ main h1{font-size:clamp(18px,6.3cqw,38px)}
+ .lead-line{white-space:normal}
+ .card h2{font-size:clamp(28px,2.4vw,38px)}
+ .card label[for=problem],.card label[for=wish]{font-size:clamp(19px,1.5vw,24px)}
+}
+@media(min-width:781px) and (max-width:1100px){
+ main{width:39%;margin-right:3%}
+ .hero-scene::after{background:linear-gradient(90deg,transparent 0%,transparent 32%,rgba(15,39,43,.40) 48%,rgba(15,39,43,.88) 65%,rgba(15,39,43,.96) 100%)}
+}
+@media(min-width:781px) and (max-height:900px){
+ main{gap:12px;padding-top:16px;padding-bottom:16px}
+ .card h2{margin-bottom:12px}
+ .card .field:has(#wish),.card .row,.card .submit{margin-top:20px}
+ .card .submit{min-height:54px;padding:12px 18px;font-size:20px}
+ .card textarea{height:56px;min-height:56px}
+}
+@media(min-width:781px) and (max-height:720px){
+ main{justify-content:flex-start;gap:10px}
+ .card .field:has(#wish),.card .row,.card .submit{margin-top:14px}
+}
 </style>
 </head>
 <body>
