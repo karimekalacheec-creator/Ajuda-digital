@@ -229,6 +229,16 @@ html,body{margin:0;min-height:100%;box-sizing:border-box}
  main{background:transparent}
 }
 .lead{line-height:1.35;white-space:normal;text-wrap:pretty;max-width:100%}
+/* Ajuste do balão para telas pequenas */
+@media(max-width:780px){
+ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ .beach-message{width:clamp(140px,42vw,220px);container-type:inline-size;padding:0 10px 10px}
+ .beach-message>span{width:84%;font-size:clamp(8px,6.4cqw,14px);line-height:1.15;letter-spacing:-.015em;white-space:nowrap;transform:translateY(-3px)}
+ .idea-cloud{width:33%;left:84%;top:-38%}
+}
+@media(max-width:360px){
+ main h1{font-size:clamp(16px,6.2cqw,22px)}
+}
 </style>
 </head>
 <body>
